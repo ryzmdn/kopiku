@@ -25,116 +25,121 @@ class _HomeScreenState extends State<HomeScreen> {
         : menuProvider.getByCategory(selectedCategory);
 
     final List<Map<String, String>> promos = [
-      {'image': 'https://images.unsplash.com/photo-1509042239860-f550ce710b93', 'title': 'Promo Hemat!'},
-      {'image': 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085', 'title': 'Diskon Kopi Susu'},
-      {'image': 'https://images.unsplash.com/photo-1541167760496-162955ed8a9f', 'title': 'New Arrival'},
+      {'image': 'https://images.unsplash.com/photo-1509042239860-f550ce710b93'},
+      {'image': 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085'},
+      {'image': 'https://images.unsplash.com/photo-1541167760496-162955ed8a9f'},
     ];
 
     return Scaffold(
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.all(24.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Halo, Coffee Lovers!', style: AppTextStyles.body),
-                        Text('Kopiku App', style: AppTextStyles.title.copyWith(fontSize: 24)),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (_) => const CartScreen()),
-                          ),
-                          icon: const Icon(Icons.shopping_cart_outlined, color: AppColors.primary),
-                        ),
-                        const CircleAvatar(
-                          backgroundColor: AppColors.primary,
-                          child: Icon(Icons.person, color: Colors.white),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: CarouselSlider(
-                options: CarouselOptions(
-                  height: 180,
-                  autoPlay: true,
-                  enlargeCenterPage: true,
-                  viewportFraction: 0.85,
-                ),
-                items: promos.map((promo) {
-                  return Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 5),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      image: DecorationImage(
-                        image: NetworkImage(promo['image']!),
-                        fit: BoxFit.cover,
+        child: RefreshIndicator(
+          onRefresh: () async => setState(() {}),
+          child: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.all(24.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Halo, Coffee Lovers!', style: AppTextStyles.body),
+                          Text('Kopiku App', style: AppTextStyles.title.copyWith(fontSize: 24)),
+                        ],
                       ),
-                    ),
-                  );
-                }).toList(),
+                      IconButton(
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const CartScreen()),
+                        ),
+                        icon: const Icon(Icons.shopping_bag_outlined, color: AppColors.primary, size: 28),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
-            SliverToBoxAdapter(
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-                child: Row(
-                  children: categories.map((cat) {
-                    bool isSelected = selectedCategory == cat;
-                    return GestureDetector(
-                      onTap: () => setState(() => selectedCategory = cat),
-                      child: Container(
-                        margin: const EdgeInsets.only(right: 12),
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              if (menuProvider.isLoading)
+                const SliverFillRemaining(
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              else if (menuProvider.menus.isEmpty)
+                const SliverFillRemaining(
+                  child: Center(child: Text('Menu belum tersedia')),
+                )
+              else ...[
+                SliverToBoxAdapter(
+                  child: CarouselSlider(
+                    options: CarouselOptions(
+                      height: 180,
+                      autoPlay: true,
+                      enlargeCenterPage: true,
+                      viewportFraction: 0.85,
+                    ),
+                    items: promos.map((promo) {
+                      return Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 5),
                         decoration: BoxDecoration(
-                          color: isSelected ? AppColors.primary : AppColors.white,
-                          borderRadius: BorderRadius.circular(25),
-                          border: Border.all(color: AppColors.primary),
-                        ),
-                        child: Text(
-                          cat,
-                          style: AppTextStyles.body.copyWith(
-                            color: isSelected ? Colors.white : AppColors.primary,
-                            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                          borderRadius: BorderRadius.circular(20),
+                          image: DecorationImage(
+                            image: NetworkImage(promo['image']!),
+                            fit: BoxFit.cover,
                           ),
                         ),
-                      ),
-                    );
-                  }).toList(),
+                      );
+                    }).toList(),
+                  ),
                 ),
-              ),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              sliver: SliverGrid(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 20,
-                  crossAxisSpacing: 20,
-                  childAspectRatio: 0.75,
+                SliverToBoxAdapter(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                    child: Row(
+                      children: categories.map((cat) {
+                        bool isSelected = selectedCategory == cat;
+                        return GestureDetector(
+                          onTap: () => setState(() => selectedCategory = cat),
+                          child: Container(
+                            margin: const EdgeInsets.only(right: 12),
+                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                            decoration: BoxDecoration(
+                              color: isSelected ? AppColors.primary : AppColors.white,
+                              borderRadius: BorderRadius.circular(25),
+                              border: Border.all(color: AppColors.primary),
+                            ),
+                            child: Text(
+                              cat,
+                              style: AppTextStyles.body.copyWith(
+                                color: isSelected ? Colors.white : AppColors.primary,
+                                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                              ),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ),
                 ),
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) => MenuCard(menu: displayedMenus[index]),
-                  childCount: displayedMenus.length,
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  sliver: SliverGrid(
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      mainAxisSpacing: 20,
+                      crossAxisSpacing: 20,
+                      childAspectRatio: 0.75,
+                    ),
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) => MenuCard(menu: displayedMenus[index]),
+                      childCount: displayedMenus.length,
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            const SliverToBoxAdapter(child: SizedBox(height: 100)),
-          ],
+                const SliverToBoxAdapter(child: SizedBox(height: 100)),
+              ],
+            ],
+          ),
         ),
       ),
     );
