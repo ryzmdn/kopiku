@@ -4,10 +4,18 @@ import 'package:kopiku/services/firestore_service.dart';
 
 class MenuProvider extends ChangeNotifier {
   final FirestoreService _firestoreService = FirestoreService();
-  List<MenuModel> _menus = [];
-  bool _isLoading = false;
+  List<MenuModel> _filteredMenus = [];
+  String _searchQuery = '';
 
-  List<MenuModel> get menus => _menus;
+  List<MenuModel> get menus => _searchQuery.isEmpty ? _menus : _filteredMenus;
+
+  void searchMenu(String query) {
+    _searchQuery = query;
+    _filteredMenus = _menus
+        .where((menu) => menu.name.toLowerCase().contains(query.toLowerCase()))
+        .toList();
+    notifyListeners();
+  }
   bool get isLoading => _isLoading;
 
   MenuProvider() {

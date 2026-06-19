@@ -70,6 +70,24 @@ class _HomeScreenState extends State<HomeScreen> {
                 )
               else ...[
                 SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                child: TextField(
+                  onChanged: (value) => menuProvider.searchMenu(value),
+                  decoration: InputDecoration(
+                    hintText: 'Cari kopi favoritmu...',
+                    prefixIcon: const Icon(Icons.search, color: AppColors.primary),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                    fillColor: AppColors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(30),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
                   child: CarouselSlider(
                     options: CarouselOptions(
                       height: 180,

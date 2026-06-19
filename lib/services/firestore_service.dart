@@ -80,10 +80,24 @@ class FirestoreService {
     await _db.collection('cart').doc(order.userId).delete();
   }
 
-  Stream<List<OrderModel>> getOrders(String userId) {
-    return _db.collection('orders')
+  Stream<List<MenuModel>> getFavorites(String userId) {
+    return _db.collection('favorites')
         .where('userId', isEqualTo: userId)
         .snapshots()
-        .map((snapshot) => snapshot.docs.map((doc) => OrderModel.fromMap(doc.data(), doc.id)).toList());
+        .asyncMap((snapshot) async {
+          List<MenuModel> favoriteMenus = [];
+          for (var doc in snapshot.docs) {
+            String menuId = doc['menuId'];
+            DocumentSnapshot menuDoc = await _db.collection('menu').doc(menuId).get();
+            if (menuDoc.exists) {
+              favoriteMenus.add(MenuModel.fromMap(menuDoc.data() as Map<String, dynamic>, menuDoc.id));
+            }
+          }
+          return favoriteMenus;
+        });
+  }
+
+  Future<void> updateProfile(String uid, Map<String, dynamic> data) async {
+    await _db.collection('users').doc(uid).update(data);
   }
 }
