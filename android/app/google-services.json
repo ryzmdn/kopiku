@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "987078030560",
+    "project_id": "kopiku-app",
+    "storage_bucket": "kopiku-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:987078030560:android:2c8bc33de412aa1922cc85",
+        "android_client_info": {
+          "package_name": "com.example.kopiku"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "987078030560-qthggr8psjf06o9r7vrj8bu4rjvh07tf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDelgIlvI9S4qCTNhEQugMZeWp29p_JdNU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "987078030560-qthggr8psjf06o9r7vrj8bu4rjvh07tf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "987078030560-q1s73u2o9mls5q0bq7t02kcs7111c4el.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.kopiku"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

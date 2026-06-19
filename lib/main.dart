@@ -7,10 +7,13 @@ import 'package:kopiku/providers/auth_provider.dart';
 import 'package:kopiku/providers/cart_provider.dart';
 import 'package:kopiku/providers/menu_provider.dart';
 import 'package:kopiku/screens/auth/login_screen.dart';
+import 'package:kopiku/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const KopikuApp());
 }
 
