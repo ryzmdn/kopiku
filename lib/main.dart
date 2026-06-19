@@ -34,12 +34,53 @@ class KopikuApp extends StatelessWidget {
         theme: ThemeData(
           primaryColor: AppColors.primary,
           scaffoldBackgroundColor: AppColors.backgroundLight,
-          textTheme: GoogleFonts.poppinsTextTheme(),
+          textTheme: GoogleFonts.poppinsTextTheme().copyWith(
+            displayLarge: AppTextStyles.title,
+            displayMedium: AppTextStyles.subtitle,
+            bodyLarge: AppTextStyles.body,
+          ),
           colorScheme: ColorScheme.fromSeed(
             seedColor: AppColors.primary,
             primary: AppColors.primary,
+            onPrimary: AppColors.white,
             secondary: AppColors.secondary,
-            surface: AppColors.neutral,
+            surface: AppColors.white,
+            onSurface: AppColors.textDark,
+            background: AppColors.backgroundLight,
+            onBackground: AppColors.textDark,
+          ),
+          appBarTheme: AppBarTheme(
+            backgroundColor: AppColors.primary,
+            foregroundColor: AppColors.white,
+            titleTextStyle: AppTextStyles.title.copyWith(color: AppColors.white),
+            elevation: 0,
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: AppColors.white,
+              textStyle: AppTextStyles.subtitle,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+          inputDecorationTheme: InputDecorationTheme(
+            filled: true,
+            fillColor: AppColors.secondary,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: AppColors.neutral),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: AppColors.neutral),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: AppColors.primary),
+            ),
+            hintStyle: AppTextStyles.body.copyWith(color: AppColors.textDark.withOpacity(0.5)),
           ),
           useMaterial3: true,
         ),
