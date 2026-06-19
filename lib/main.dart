@@ -7,13 +7,14 @@ import 'package:kopiku/providers/auth_provider.dart';
 import 'package:kopiku/providers/cart_provider.dart';
 import 'package:kopiku/providers/menu_provider.dart';
 import 'package:kopiku/screens/auth/login_screen.dart';
+import 'package:kopiku/screens/home_screen.dart';
+import 'package:kopiku/screens/order_screen.dart';
+import 'package:kopiku/screens/profile_screen.dart';
 import 'package:kopiku/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const KopikuApp());
 }
 
@@ -34,57 +35,63 @@ class KopikuApp extends StatelessWidget {
         theme: ThemeData(
           primaryColor: AppColors.primary,
           scaffoldBackgroundColor: AppColors.backgroundLight,
-          textTheme: GoogleFonts.poppinsTextTheme().copyWith(
-            displayLarge: AppTextStyles.title,
-            displayMedium: AppTextStyles.subtitle,
-            bodyLarge: AppTextStyles.body,
-          ),
+          textTheme: GoogleFonts.poppinsTextTheme(),
           colorScheme: ColorScheme.fromSeed(
             seedColor: AppColors.primary,
             primary: AppColors.primary,
-            onPrimary: AppColors.white,
             secondary: AppColors.secondary,
-            surface: AppColors.white,
-            onSurface: AppColors.textDark,
             background: AppColors.backgroundLight,
-            onBackground: AppColors.textDark,
-          ),
-          appBarTheme: AppBarTheme(
-            backgroundColor: AppColors.primary,
-            foregroundColor: AppColors.white,
-            titleTextStyle: AppTextStyles.title.copyWith(color: AppColors.white),
-            elevation: 0,
-          ),
-          elevatedButtonTheme: ElevatedButtonThemeData(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: AppColors.white,
-              textStyle: AppTextStyles.subtitle,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-          ),
-          inputDecorationTheme: InputDecorationTheme(
-            filled: true,
-            fillColor: AppColors.secondary,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.neutral),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.neutral),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.primary),
-            ),
-            hintStyle: AppTextStyles.body.copyWith(color: AppColors.textDark.withOpacity(0.5)),
           ),
           useMaterial3: true,
         ),
-        home: const LoginScreen(),
+        home: const AuthWrapper(),
+      ),
+    );
+  }
+}
+
+class AuthWrapper extends StatelessWidget {
+  const AuthWrapper({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final authProvider = Provider.of<AuthProvider>(context);
+    if (authProvider.user != null) {
+      return const MainScreen();
+    }
+    return const LoginScreen();
+  }
+}
+
+class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
+
+  @override
+  State<MainScreen> createState() => _MainScreenState();
+}
+
+class _MainScreenState extends State<MainScreen> {
+  int _currentIndex = 0;
+  final List<Widget> _screens = [
+    const HomeScreen(),
+    const OrderScreen(),
+    const ProfileScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _screens[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.neutral,
+        onTap: (index) => setState(() => _currentIndex = index),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.receipt), label: 'Orders'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+        ],
       ),
     );
   }
