@@ -7,6 +7,7 @@ class OrderModel {
   final double totalAmount;
   final String status;
   final DateTime createdAt;
+  final String? paymentProofUrl;
 
   OrderModel({
     required this.id,
@@ -15,6 +16,7 @@ class OrderModel {
     required this.totalAmount,
     required this.status,
     required this.createdAt,
+    this.paymentProofUrl,
   });
 
   factory OrderModel.fromMap(Map<String, dynamic> data, String documentId) {
@@ -29,6 +31,7 @@ class OrderModel {
       createdAt: data['createdAt'] != null 
           ? DateTime.fromMillisecondsSinceEpoch(data['createdAt']) 
           : DateTime.now(),
+      paymentProofUrl: data['paymentProofUrl'],
     );
   }
 
@@ -39,6 +42,7 @@ class OrderModel {
       'totalAmount': totalAmount,
       'status': status,
       'createdAt': createdAt.millisecondsSinceEpoch,
+      'paymentProofUrl': paymentProofUrl,
     };
   }
 }

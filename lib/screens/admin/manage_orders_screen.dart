@@ -28,6 +28,26 @@ class ManageOrdersScreen extends StatelessWidget {
                   title: Text('Order #${order.id.substring(0, 5)} - ${order.status}'),
                   subtitle: Text('Total: Rp ${order.totalAmount.toInt()}'),
                   children: [
+                    if (order.paymentProofUrl != null)
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('Bukti Pembayaran:', style: TextStyle(fontWeight: FontWeight.bold)),
+                            const SizedBox(height: 8),
+                            InkWell(
+                              onTap: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (_) => Dialog(child: Image.network(order.paymentProofUrl!)),
+                                );
+                              },
+                              child: Image.network(order.paymentProofUrl!, height: 200, fit: BoxFit.cover),
+                            ),
+                          ],
+                        ),
+                      ),
                     ...order.items.map((item) => ListTile(
                       title: Text(item.name),
                       subtitle: Text('${item.quantity}x | ${item.size}'),

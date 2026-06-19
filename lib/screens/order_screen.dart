@@ -7,14 +7,50 @@ import 'package:kopiku/shared/theme.dart';
 
 import 'package:kopiku/widgets/empty_state.dart';
 
-class OrderScreen extends StatelessWidget {
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
+import 'package:kopiku/services/storage_service.dart';
+import 'package:kopiku/widgets/empty_state.dart';
+
+class OrderScreen extends StatefulWidget {
   const OrderScreen({super.key});
+
+  @override
+  State<OrderScreen> createState() => _OrderScreenState();
+}
+
+class _OrderScreenState extends State<OrderScreen> {
+  final ImagePicker _picker = ImagePicker();
+  final StorageService _storageService = StorageService();
+  final FirestoreService _firestoreService = FirestoreService();
+
+  Future<void> _uploadProof(String orderId) async {
+    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+    if (image != null) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Sedang mengunggah bukti...')),
+      );
+
+      String? url = await _storageService.uploadImage(
+        'payment_proofs/$orderId.jpg',
+        File(image.path),
+      );
+
+      if (url != null) {
+        await _firestoreService.updatePaymentProof(orderId, url);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Bukti pembayaran berhasil diunggah.')),
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final authProvider = Provider.of<AuthProvider>(context);
     final userId = authProvider.user?.uid ?? '';
-    final firestoreService = FirestoreService();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Riwayat Pesanan')),
@@ -25,7 +61,7 @@ class OrderScreen extends StatelessWidget {
               icon: Icons.history_toggle_off,
             )
           : StreamBuilder<List<OrderModel>>(
-              stream: firestoreService.getOrders(userId),
+              stream: _firestoreService.getOrders(userId),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
@@ -85,6 +121,29 @@ class OrderScreen extends StatelessWidget {
                                 child: Text('${item.quantity}x ${item.name} (${item.size})'),
                               )),
                           const Divider(height: 24),
+                          if (order.status == 'Menunggu' && order.paymentProofUrl == null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: OutlinedButton.icon(
+                                  onPressed: () => _uploadProof(order.id),
+                                  icon: const Icon(Icons.upload_file),
+                                  label: const Text('Unggah Bukti Bayar'),
+                                ),
+                              ),
+                            )
+                          else if (order.paymentProofUrl != null)
+                            const Padding(
+                              padding: EdgeInsets.only(bottom: 16),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.check_circle, color: Colors.green, size: 16),
+                                  SizedBox(width: 8),
+                                  Text('Bukti Bayar Sudah Terunggah', style: TextStyle(color: Colors.green, fontSize: 12)),
+                                ],
+                              ),
+                            ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -114,6 +173,8 @@ class OrderScreen extends StatelessWidget {
         return Colors.blue;
       case 'Selesai':
         return Colors.green;
+      case 'Batal':
+        return Colors.red;
       default:
         return AppColors.primary;
     }

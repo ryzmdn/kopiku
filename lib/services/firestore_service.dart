@@ -97,6 +97,10 @@ class FirestoreService {
         });
   }
 
+  Future<void> updatePaymentProof(String orderId, String url) async {
+    await _db.collection('orders').doc(orderId).update({'paymentProofUrl': url});
+  }
+
   Future<void> updateOrderStatus(String orderId, String status) async {
     await _db.collection('orders').doc(orderId).update({'status': status});
   }
