@@ -97,7 +97,26 @@ class FirestoreService {
         });
   }
 
-  Future<void> updateProfile(String uid, Map<String, dynamic> data) async {
-    await _db.collection('users').doc(uid).update(data);
+  Future<void> updateOrderStatus(String orderId, String status) async {
+    await _db.collection('orders').doc(orderId).update({'status': status});
+  }
+
+  Future<void> addMenu(MenuModel menu) async {
+    await _db.collection('menu').add(menu.toMap());
+  }
+
+  Future<void> updateMenu(MenuModel menu) async {
+    await _db.collection('menu').doc(menu.id).update(menu.toMap());
+  }
+
+  Future<void> deleteMenu(String menuId) async {
+    await _db.collection('menu').doc(menuId).delete();
+  }
+
+  Stream<List<OrderModel>> getAllOrders() {
+    return _db.collection('orders')
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map((snapshot) => snapshot.docs.map((doc) => OrderModel.fromMap(doc.data(), doc.id)).toList());
   }
 }

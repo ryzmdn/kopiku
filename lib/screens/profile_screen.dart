@@ -4,6 +4,8 @@ import 'package:kopiku/providers/auth_provider.dart';
 import 'package:kopiku/shared/theme.dart';
 import 'package:kopiku/screens/about_screen.dart';
 
+import 'package:kopiku/screens/admin/admin_home_screen.dart';
+
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -14,7 +16,7 @@ class ProfileScreen extends StatelessWidget {
 
     final List<Map<String, dynamic>> menuItems = [
       {'icon': Icons.info_outline, 'title': 'Tentang Kopiku', 'screen': const AboutScreen()},
-      {'icon': Icons.help_outline, 'title': 'Bantuan', 'screen': null},
+      {'icon': Icons.admin_panel_settings_outlined, 'title': 'Panel Merchant', 'screen': const AdminHomeScreen()},
       {'icon': Icons.settings_outlined, 'title': 'Pengaturan', 'screen': null},
     ];
 
