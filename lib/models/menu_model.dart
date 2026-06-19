@@ -7,6 +7,8 @@ class MenuModel {
   final String description;
   final double rating;
 
+  final bool isAvailable;
+
   MenuModel({
     required this.id,
     required this.name,
@@ -15,6 +17,7 @@ class MenuModel {
     required this.imageUrl,
     required this.description,
     required this.rating,
+    this.isAvailable = true,
   });
 
   factory MenuModel.fromMap(Map<String, dynamic> data, String documentId) {
@@ -26,6 +29,7 @@ class MenuModel {
       imageUrl: data['imageUrl'] ?? '',
       description: data['description'] ?? '',
       rating: (data['rating'] ?? 0).toDouble(),
+      isAvailable: data['isAvailable'] ?? true,
     );
   }
 
@@ -37,6 +41,7 @@ class MenuModel {
       'imageUrl': imageUrl,
       'description': description,
       'rating': rating,
+      'isAvailable': isAvailable,
     };
   }
 }

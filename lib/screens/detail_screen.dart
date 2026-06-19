@@ -102,8 +102,8 @@ class _DetailScreenState extends State<DetailScreen> {
                   ),
                   const SizedBox(height: 40),
                   CustomButton(
-                    text: 'Tambah ke Keranjang',
-                    onPressed: () async {
+                    text: widget.menu.isAvailable ? 'Tambah ke Keranjang' : 'Stok Tidak Tersedia',
+                    onPressed: !widget.menu.isAvailable ? () {} : () async {
                       if (authProvider.user != null) {
                         await cartProvider.addToCart(
                           authProvider.user!.uid,

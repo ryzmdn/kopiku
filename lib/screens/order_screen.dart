@@ -5,6 +5,8 @@ import 'package:kopiku/services/firestore_service.dart';
 import 'package:kopiku/models/order_model.dart';
 import 'package:kopiku/shared/theme.dart';
 
+import 'package:kopiku/widgets/empty_state.dart';
+
 class OrderScreen extends StatelessWidget {
   const OrderScreen({super.key});
 
@@ -17,7 +19,11 @@ class OrderScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Riwayat Pesanan')),
       body: userId.isEmpty
-          ? const Center(child: Text('Silakan login untuk melihat pesanan'))
+          ? const EmptyState(
+              title: 'Akses Dibatasi',
+              message: 'Login untuk melihat riwayat pesanan Anda.',
+              icon: Icons.history_toggle_off,
+            )
           : StreamBuilder<List<OrderModel>>(
               stream: firestoreService.getOrders(userId),
               builder: (context, snapshot) {
@@ -25,7 +31,11 @@ class OrderScreen extends StatelessWidget {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                  return const Center(child: Text('Belum ada riwayat pesanan'));
+                  return const EmptyState(
+                    title: 'Belum Ada Pesanan',
+                    message: 'Ayo buat pesanan pertama Anda sekarang!',
+                    icon: Icons.receipt_long,
+                  );
                 }
 
                 final orders = snapshot.data!;

@@ -7,6 +7,8 @@ import 'package:kopiku/shared/theme.dart';
 import 'package:kopiku/widgets/cart_item.dart';
 import 'package:kopiku/widgets/custom_button.dart';
 
+import 'package:kopiku/widgets/empty_state.dart';
+
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
 
@@ -21,12 +23,20 @@ class CartScreen extends StatelessWidget {
         title: const Text('Keranjang Belanja'),
       ),
       body: userId.isEmpty
-          ? const Center(child: Text('Silakan login terlebih dahulu'))
+          ? const EmptyState(
+              title: 'Belum Login',
+              message: 'Silakan login untuk mulai memesan kopi favoritmu.',
+              icon: Icons.login,
+            )
           : Column(
               children: [
                 Expanded(
                   child: cartProvider.items.isEmpty
-                      ? const Center(child: Text('Keranjang Anda kosong'))
+                      ? const EmptyState(
+                          title: 'Keranjang Kosong',
+                          message: 'Sepertinya Anda belum memilih kopi apa pun.',
+                          icon: Icons.shopping_cart_outlined,
+                        )
                       : ListView.builder(
                           padding: const EdgeInsets.all(24),
                           itemCount: cartProvider.items.length,
