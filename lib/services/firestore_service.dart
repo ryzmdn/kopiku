@@ -80,6 +80,13 @@ class FirestoreService {
     await _db.collection('cart').doc(order.userId).delete();
   }
 
+  Stream<List<OrderModel>> getOrders(String userId) {
+    return _db.collection('orders')
+        .where('userId', isEqualTo: userId)
+        .snapshots()
+        .map((snapshot) => snapshot.docs.map((doc) => OrderModel.fromMap(doc.data(), doc.id)).toList());
+  }
+
   Stream<List<MenuModel>> getFavorites(String userId) {
     return _db.collection('favorites')
         .where('userId', isEqualTo: userId)

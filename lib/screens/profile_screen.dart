@@ -26,10 +26,10 @@ class ProfileScreen extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
-            const CircleAvatar(
+            CircleAvatar(
               radius: 50,
               backgroundColor: AppColors.secondary,
-              child: Icon(Icons.person, size: 50, color: AppColors.white),
+              child: const Icon(Icons.person, size: 50, color: AppColors.white),
             ),
             const SizedBox(height: 16),
             Text(user?.name ?? 'Guest', style: AppTextStyles.title),

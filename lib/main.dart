@@ -11,6 +11,7 @@ import 'package:kopiku/screens/home_screen.dart';
 import 'package:kopiku/screens/order_screen.dart';
 import 'package:kopiku/screens/profile_screen.dart';
 import 'package:kopiku/firebase_options.dart';
+import 'package:kopiku/screens/favorite_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -73,8 +74,6 @@ class AuthWrapper extends StatelessWidget {
     return const LoginScreen();
   }
 }
-
-import 'package:kopiku/screens/favorite_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide CarouselController;
 import 'package:provider/provider.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:kopiku/providers/menu_provider.dart';
@@ -54,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           context,
                           MaterialPageRoute(builder: (_) => const CartScreen()),
                         ),
-                        icon: const Icon(Icons.shopping_bag_outlined, color: AppColors.primary, size: 28),
+                        icon: Icon(Icons.shopping_bag_outlined, color: AppColors.primary, size: 28),
                       ),
                     ],
                   ),

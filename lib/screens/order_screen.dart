@@ -4,9 +4,6 @@ import 'package:kopiku/providers/auth_provider.dart';
 import 'package:kopiku/services/firestore_service.dart';
 import 'package:kopiku/models/order_model.dart';
 import 'package:kopiku/shared/theme.dart';
-
-import 'package:kopiku/widgets/empty_state.dart';
-
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';
 import 'package:kopiku/services/storage_service.dart';
