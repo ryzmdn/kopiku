@@ -4,6 +4,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:kopiku/providers/menu_provider.dart';
 import 'package:kopiku/shared/theme.dart';
 import 'package:kopiku/widgets/menu_card.dart';
+import 'package:kopiku/screens/cart_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -46,9 +47,20 @@ class _HomeScreenState extends State<HomeScreen> {
                         Text('Kopiku App', style: AppTextStyles.title.copyWith(fontSize: 24)),
                       ],
                     ),
-                    const CircleAvatar(
-                      backgroundColor: AppColors.primary,
-                      child: Icon(Icons.person, color: Colors.white),
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const CartScreen()),
+                          ),
+                          icon: const Icon(Icons.shopping_cart_outlined, color: AppColors.primary),
+                        ),
+                        const CircleAvatar(
+                          backgroundColor: AppColors.primary,
+                          child: Icon(Icons.person, color: Colors.white),
+                        ),
+                      ],
                     ),
                   ],
                 ),
